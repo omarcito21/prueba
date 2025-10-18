@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Registro Paso 2</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form #register2Form="ngForm" (ngSubmit)="finishRegister()">
+    <ion-item>
+      <ion-label position="floating">Tipo de identificación</ion-label>
+      <ion-select name="tipoId" [(ngModel)]="tipoId" required>
+        <ion-select-option value="cc">Cédula</ion-select-option>
+        <ion-select-option value="ti">Tarjeta de Identidad</ion-select-option>
+        <ion-select-option value="pas">Pasaporte</ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Celular</ion-label>
+      <ion-input type="tel" name="celular" [(ngModel)]="celular" required></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">País</ion-label>
+      <ion-select name="country" [(ngModel)]="country" required>
+        <ion-select-option value="CO">Colombia</ion-select-option>
+        <ion-select-option value="MX">México</ion-select-option>
+        <ion-select-option value="AR">Argentina</ion-select-option>
+        <ion-select-option value="US">Estados Unidos</ion-select-option>
+        <ion-select-option value="ES">España</ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">¿Qué deseas hacer?</ion-label>
+      <ion-select name="rol" [(ngModel)]="rol" required>
+        <ion-select-option value="creador">Crear evento</ion-select-option>
+        <ion-select-option value="visualizador">Visualizar eventos</ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-button expand="block" type="submit" [disabled]="!register2Form.form.valid" class="ion-margin-top">
+      Finalizar registro
+    </ion-button>
+  </form>
+</ion-content>

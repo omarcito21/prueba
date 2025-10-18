@@ -1,0 +1,21 @@
+<ion-content class="welcome-content" fullscreen>
+  <div class="overlay">
+    <div class="welcome-box">
+      <img src="../../../assets/icon/logito.Epng.png" alt="Eventconnect Logo" class="logo" />
+
+      <h1>Bienvenidos a Eventconnect</h1>
+      <p>Disfruta con nosotros esta experiencia donde puedes buscar y publicar los eventos que quieras.</p>
+
+      <h3>📞 Contáctanos</h3>
+      <p>+57 3023608602<br>+57 310 987 6543</p>
+
+      <ion-button expand="block" color="primary" (click)="goToLogin()">
+        Login
+      </ion-button>
+
+      <ion-text color="success" *ngIf="showMessage" class="thankyou-text">
+        Gracias por entrar a Eventconnect
+      </ion-text>
+    </div>
+  </div>
+</ion-content>

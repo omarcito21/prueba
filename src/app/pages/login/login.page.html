@@ -1,0 +1,40 @@
+<ion-content class="login-container"fullscreen="true">
+<form [formGroup]="loginForm" (ngSubmit)="onlogin()" novalidate>
+<ion-card>
+<ion-card-content>
+<div class="card-header">
+<img class="logo" src="../../../assets/icon/logito.Epng.png" alt="App logo" />
+		<h1>Welcome back</h1>
+	<p class="subtitle">Sign in to continue</p>
+	</div>
+<ion-row>
+	<ion-col>
+	<app-input [control]="email" type="email" label="Email" labelPlacement="floating" placeholder="you@example.com">
+	</app-input>
+	</ion-col>
+	</ion-row>
+
+	<ion-row>
+	<ion-col>
+	<app-input [control]="password" type="password" label="Password" labelPlacement="floating" placeholder="****">
+		</app-input>
+	</ion-col>
+	</ion-row>
+
+	<ion-row>
+	<ion-col>
+<app-button type="submit" color="primary" value="Log In"></app-button>
+	</ion-col>
+	</ion-row>
+
+	<ion-row class="register-row">
+	<ion-col class="ion-text-center">
+	<span>Don't have an account? </span>
+		<a [routerLink]="['/register']">Create one</a>
+		</ion-col>
+		</ion-row>
+	</ion-card-content>
+	</ion-card>
+	</form>
+    
+</ion-content>

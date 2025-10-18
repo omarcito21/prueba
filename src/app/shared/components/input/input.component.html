@@ -1,0 +1,20 @@
+<ion-item lines="none" class="custom-input-item">
+  <ion-icon *ngIf="icon" [name]="icon" slot="start" class="input-icon"></ion-icon>
+
+  <ion-label position="stacked" class="input-label">{{ label }}</ion-label>
+
+  <ion-input
+    [type]="type"
+    [placeholder]="placeholder"
+    [formControl]="control"
+    (keyup)="ontype($event)"
+    (ionChange)="onselect($event)"
+    class="custom-ion-input">
+  </ion-input>
+
+  <ion-input-password-toggle *ngIf="type === 'password'"></ion-input-password-toggle>
+</ion-item>
+
+<ion-text color="danger" *ngIf="isInvalid" class="error-text">
+  Este campo es obligatorio
+</ion-text>

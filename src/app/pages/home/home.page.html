@@ -1,0 +1,111 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Eventos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openNewEventModal()">
+        <ion-icon name="add-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <ion-toolbar color="light">
+    <ion-searchbar placeholder="Buscar eventos..." animated="true" (ionChange)="handleSearch($event)"></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Segmento para filtrar -->
+  <ion-segment [(ngModel)]="selectedSegment" (ionChange)="segmentChanged($event)" class="ion-padding">
+    <ion-segment-button value="all">
+      <ion-label>Todos</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="upcoming">
+      <ion-label>Próximos</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="my">
+      <ion-label>Mis Eventos</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <!-- Lista de eventos -->
+  <ion-list>
+    <!-- Ejemplo de evento -->
+    <ion-card class="event-card">
+      <img src="https://picsum.photos/500/300" alt="Imagen del evento"/>
+      <ion-card-header>
+        <ion-card-subtitle>
+          <ion-icon name="calendar-outline"></ion-icon>
+          25 Oct 2025 - 19:00
+        </ion-card-subtitle>
+        <ion-card-title>Fotografia matrimonial</ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <p><ion-icon name="location-outline"></ion-icon> Ubicación del evento</p>
+        <p class="event-description">Descripción corta del evento que explica de qué trata...</p>
+        
+        <ion-button expand="block" fill="clear">
+          Ver detalles
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+
+  <!-- Botón flotante para crear evento -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="openNewEventModal()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
+
+<!-- Modal para crear evento -->
+<ion-modal #modal trigger="open-modal">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Nuevo Evento</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="modal.dismiss()">Cerrar</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+      <form (ngSubmit)="createEvent($event)">
+        <ion-item>
+          <ion-label position="stacked">Nombre del evento</ion-label>
+          <ion-input [(ngModel)]="eventForm.name" name="name" type="text" placeholder="Ingrese el nombre" required></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Fecha y hora</ion-label>
+          <ion-datetime [(ngModel)]="eventForm.date" name="date" presentation="date-time" placeholder="Seleccione fecha y hora" required></ion-datetime>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Ubicación</ion-label>
+          <ion-input [(ngModel)]="eventForm.location" name="location" type="text" placeholder="Ingrese la ubicación" required></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Descripción</ion-label>
+          <ion-textarea [(ngModel)]="eventForm.description" name="description" rows="4" placeholder="Describa el evento" required></ion-textarea>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Imagen del evento</ion-label>
+          <input type="file" accept="image/*" (change)="uploadImage($event)" style="display: none" #fileInput>
+          <ion-button expand="block" fill="outline" (click)="fileInput.click()">
+            <ion-icon slot="start" name="camera"></ion-icon>
+            Subir imagen
+          </ion-button>
+        </ion-item>
+
+        <div class="ion-padding">
+          <ion-button expand="block" type="submit">Crear Evento</ion-button>
+        </div>
+      </form>
+    </ion-content>
+  </ng-template>
+</ion-modal>

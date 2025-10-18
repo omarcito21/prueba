@@ -1,0 +1,131 @@
+// Variables
+$primary: #4A90E2;
+$secondary: #87CEEB;
+$background: #f8faff;
+$text: #2a2a3c;
+$gray: #95a5a6;
+
+ion-content {
+  --background: #{$background};
+}
+
+// Segmento de filtros
+ion-segment {
+  background: white;
+  border-radius: 16px;
+  margin: 16px 0;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+
+  ion-segment-button {
+    --color: #{$text};
+    --color-checked: #{$primary};
+    --indicator-color: #{$primary};
+    font-size: 14px;
+  }
+}
+
+// Tarjeta de evento
+.event-card {
+  margin: 16px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  ion-card-header {
+    padding: 16px;
+
+    ion-card-subtitle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: $gray;
+      font-size: 14px;
+
+      ion-icon {
+        color: $primary;
+      }
+    }
+
+    ion-card-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: $text;
+      margin-top: 8px;
+    }
+  }
+
+  ion-card-content {
+    padding: 0 16px 16px;
+
+    p {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 8px 0;
+      color: $gray;
+
+      ion-icon {
+        color: $primary;
+      }
+    }
+
+    .event-description {
+      margin: 12px 0;
+      color: $text;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  }
+}
+
+// Modal de nuevo evento
+ion-modal {
+  --height: 80%;
+  --border-radius: 16px;
+
+  ion-item {
+    --padding-start: 0;
+    margin-bottom: 16px;
+
+    ion-label {
+      color: $text;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    ion-input, ion-textarea {
+      --background: #{$background};
+      --padding-start: 16px;
+      --padding-end: 16px;
+      --padding-top: 12px;
+      --padding-bottom: 12px;
+      border-radius: 12px;
+      margin-top: 8px;
+    }
+  }
+
+  ion-button[type="submit"] {
+    margin-top: 24px;
+  }
+}
+
+// FAB button
+ion-fab-button {
+  --background: #{$primary};
+  --box-shadow: 0 4px 16px rgba(74, 144, 226, 0.3);
+}
+
+// Searchbar
+ion-searchbar {
+  --box-shadow: none;
+  --border-radius: 12px;
+  --placeholder-color: #{$gray};
+  --icon-color: #{$primary};
+  padding: 0 16px;
+}
